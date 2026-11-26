@@ -107,7 +107,8 @@
       "attack": "+4",
       "damage": "1d4+2 perforanti",
       "range": "Mischia 1,5 m · lancio 6 m / 18 m",
-      "notes": "Accurata, leggera, da lancio."
+      "notes": "Accurata, leggera, da lancio.",
+      "extra": false
     },
     {
       "sourceId": "1098035853",
@@ -116,7 +117,8 @@
       "attack": "+4",
       "damage": "1d4+2 contundenti",
       "range": "9 m / 36 m",
-      "notes": "Munizioni: proiettili da fionda."
+      "notes": "Munizioni: proiettili da fionda.",
+      "extra": false
     },
     {
       "sourceId": "Colpo senz’armi",
@@ -125,7 +127,8 @@
       "attack": "+1",
       "damage": "0 contundenti",
       "range": "1,5 m",
-      "notes": "Attacco base; altre opzioni del colpo senz’armi da gestire manualmente."
+      "notes": "Attacco base; altre opzioni del colpo senz’armi da gestire manualmente.",
+      "extra": false
     },
     {
       "sourceId": "9414002",
@@ -134,25 +137,18 @@
       "attack": "",
       "damage": "",
       "range": "",
-      "notes": "Azione bonus: conferisci a una creatura che può vederti o sentirti entro 18 m un dado di ispirazione; entro un’ora può aggiungerlo a una prova con d20 fallita."
+      "notes": "Azione bonus: conferisci a una creatura che può vederti o sentirti entro 18 m un dado di ispirazione; entro un’ora può aggiungerlo a una prova con d20 fallita.",
+      "extra": false
     },
     {
       "sourceId": "9414250",
       "name": "Magia ammaliante",
-      "type": "Azione",
+      "type": "Nessuna azione",
       "attack": "",
       "damage": "",
       "range": "",
-      "notes": "Dopo un incantesimo di Ammaliamento o Illusione con slot, una creatura visibile entro 18 m effettua TS Saggezza o è affascinata o spaventata per 1 minuto (ripete il TS a fine turno). Un uso per riposo lungo; recuperabile spendendo Ispirazione bardica."
-    },
-    {
-      "sourceId": "9414251",
-      "name": "Magia ammaliante: recupero",
-      "type": "Altro",
-      "attack": "",
-      "damage": "",
-      "range": "",
-      "notes": "Spendi un uso di Ispirazione bardica per recuperare Magia ammaliante."
+      "notes": "Dopo un incantesimo di Ammaliamento o Illusione con slot, una creatura visibile entro 18 m effettua TS Saggezza o è affascinata o spaventata per 1 minuto (ripete il TS a fine turno). Un uso per riposo lungo; recuperabile spendendo Ispirazione bardica.",
+      "extra": false
     },
     {
       "sourceId": "9414252",
@@ -161,7 +157,9 @@
       "attack": "",
       "damage": "",
       "range": "",
-      "notes": "Azione bonus: spendi Ispirazione bardica e tira il dado. Fino al modificatore di Carisma (minimo 1) creature entro 18 m ottengono PF temporanei pari al doppio del risultato e possono usare la reazione per muoversi senza provocare attacchi di opportunità."
+      "notes": "Azione bonus: spendi Ispirazione bardica e tira il dado. Fino al modificatore di Carisma (minimo 1) creature entro 18 m ottengono PF temporanei pari al doppio del risultato e possono usare la reazione per muoversi senza provocare attacchi di opportunità.",
+      "extra": false,
+      "resourceId": "9414002"
     },
     {
       "sourceId": "11522175",
@@ -170,7 +168,8 @@
       "attack": "",
       "damage": "",
       "range": "",
-      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo."
+      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo.",
+      "extra": true
     },
     {
       "sourceId": "11522196",
@@ -179,7 +178,8 @@
       "attack": "",
       "damage": "",
       "range": "",
-      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo."
+      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo.",
+      "extra": true
     },
     {
       "sourceId": "11522216",
@@ -188,7 +188,8 @@
       "attack": "",
       "damage": "",
       "range": "",
-      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo."
+      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo.",
+      "extra": true
     },
     {
       "sourceId": "11522217",
@@ -197,7 +198,8 @@
       "attack": "",
       "damage": "",
       "range": "",
-      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo."
+      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo.",
+      "extra": true
     },
     {
       "sourceId": "11522273",
@@ -206,7 +208,8 @@
       "attack": "",
       "damage": "",
       "range": "",
-      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo."
+      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo.",
+      "extra": true
     },
     {
       "sourceId": "11522287",
@@ -215,7 +218,8 @@
       "attack": "",
       "damage": "",
       "range": "",
-      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo."
+      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo.",
+      "extra": true
     },
     {
       "sourceId": "11522290",
@@ -224,7 +228,8 @@
       "attack": "",
       "damage": "",
       "range": "",
-      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo."
+      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo.",
+      "extra": true
     }
   ],
   "resources": [
@@ -242,7 +247,8 @@
       "max": 1,
       "spent": 0,
       "reset": "Riposo lungo",
-      "notes": "Dopo un incantesimo di Ammaliamento o Illusione con slot, una creatura visibile entro 18 m effettua TS Saggezza o è affascinata o spaventata per 1 minuto (ripete il TS a fine turno). Un uso per riposo lungo; recuperabile spendendo Ispirazione bardica."
+      "notes": "Dopo un incantesimo di Ammaliamento o Illusione con slot, una creatura visibile entro 18 m effettua TS Saggezza o è affascinata o spaventata per 1 minuto (ripete il TS a fine turno). Un uso per riposo lungo; recuperabile spendendo Ispirazione bardica.",
+      "refillFrom": "9414002"
     }
   ],
   "spellAbility": "5",
@@ -522,133 +528,152 @@
       "name": "Magia ammaliante",
       "type": "Privilegio di classe",
       "source": "Beguiling Magic",
-      "notes": "Dopo un incantesimo di Ammaliamento o Illusione con slot, una creatura visibile entro 18 m effettua TS Saggezza o è affascinata o spaventata per 1 minuto (ripete il TS a fine turno). Un uso per riposo lungo; recuperabile spendendo Ispirazione bardica."
+      "notes": "Dopo un incantesimo di Ammaliamento o Illusione con slot, una creatura visibile entro 18 m effettua TS Saggezza o è affascinata o spaventata per 1 minuto (ripete il TS a fine turno). Un uso per riposo lungo; recuperabile spendendo Ispirazione bardica.",
+      "extra": false
     },
     {
       "sourceId": "10292528",
       "name": "Manto di ispirazione",
       "type": "Privilegio di classe",
       "source": "Mantle of Inspiration",
-      "notes": "Azione bonus: spendi Ispirazione bardica e tira il dado. Fino al modificatore di Carisma (minimo 1) creature entro 18 m ottengono PF temporanei pari al doppio del risultato e possono usare la reazione per muoversi senza provocare attacchi di opportunità."
+      "notes": "Azione bonus: spendi Ispirazione bardica e tira il dado. Fino al modificatore di Carisma (minimo 1) creature entro 18 m ottengono PF temporanei pari al doppio del risultato e possono usare la reazione per muoversi senza provocare attacchi di opportunità.",
+      "extra": false
     },
     {
       "sourceId": "10292177",
       "name": "Ispirazione bardica",
       "type": "Privilegio di classe",
       "source": "Bardic Inspiration",
-      "notes": "Azione bonus: conferisci a una creatura che può vederti o sentirti entro 18 m un dado di ispirazione; entro un’ora può aggiungerlo a una prova con d20 fallita."
+      "notes": "Azione bonus: conferisci a una creatura che può vederti o sentirti entro 18 m un dado di ispirazione; entro un’ora può aggiungerlo a una prova con d20 fallita.",
+      "extra": false
     },
     {
       "sourceId": "10292178",
       "name": "Tratti base del bardo",
       "type": "Privilegio di classe",
       "source": "Core Bard Traits",
-      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo."
+      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo.",
+      "extra": false
     },
     {
       "sourceId": "10292179",
       "name": "Incantesimi",
       "type": "Privilegio di classe",
       "source": "Spellcasting",
-      "notes": "Carisma è la caratteristica da incantatore. Puoi usare uno strumento musicale come focus."
+      "notes": "Carisma è la caratteristica da incantatore. Puoi usare uno strumento musicale come focus.",
+      "extra": false
     },
     {
       "sourceId": "10292180",
       "name": "Maestria",
       "type": "Privilegio di classe",
       "source": "Expertise",
-      "notes": "Raddoppi il bonus di competenza nelle abilità selezionate."
+      "notes": "Raddoppi il bonus di competenza nelle abilità selezionate.",
+      "extra": false
     },
     {
       "sourceId": "10292181",
       "name": "Factotum",
       "type": "Privilegio di classe",
       "source": "Jack of All Trades",
-      "notes": "Aggiungi metà del bonus di competenza, arrotondata per difetto, alle prove con abilità in cui non sei competente."
+      "notes": "Aggiungi metà del bonus di competenza, arrotondata per difetto, alle prove con abilità in cui non sei competente.",
+      "extra": false
     },
     {
       "sourceId": "10292182",
       "name": "Sottoclasse del bardo",
       "type": "Privilegio di classe",
       "source": "Bard Subclass",
-      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo."
+      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo.",
+      "extra": false
     },
     {
       "sourceId": "6746987",
       "name": "Tipo di creatura",
       "type": "Tratto della specie",
       "source": "Creature Type",
-      "notes": "Sei un folletto (Fey)."
+      "notes": "Sei un folletto (Fey).",
+      "extra": false
     },
     {
       "sourceId": "6746988",
       "name": "Taglia",
       "type": "Tratto della specie",
       "source": "Size",
-      "notes": "Taglia Piccola."
+      "notes": "Taglia Piccola.",
+      "extra": false
     },
     {
       "sourceId": "6746990",
       "name": "Magia fatata",
       "type": "Tratto della specie",
       "source": "Fairy Magic",
-      "notes": "Conosci Artificio druidico; dal livello 3 Luminescenza, dal livello 5 Ingrandire/Ridurre. Gli incantesimi di livello hanno un uso gratuito per riposo lungo ciascuno, oppure usano slot appropriati."
+      "notes": "Conosci Artificio druidico; dal livello 3 Luminescenza, dal livello 5 Ingrandire/Ridurre. Gli incantesimi di livello hanno un uso gratuito per riposo lungo ciascuno, oppure usano slot appropriati.",
+      "extra": false
     },
     {
       "sourceId": "6746991",
       "name": "Volo",
       "type": "Tratto della specie",
       "source": "Flight",
-      "notes": "Velocità di volo pari a quella sul terreno; non utilizzabile con armature medie o pesanti."
+      "notes": "Velocità di volo pari a quella sul terreno; non utilizzabile con armature medie o pesanti.",
+      "extra": false
     },
     {
       "sourceId": "6746992",
       "name": "Incrementi dei punteggi di caratteristica",
       "type": "Tratto della specie",
       "source": "Ability Score Increases",
-      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo."
+      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo.",
+      "extra": false
     },
     {
       "sourceId": "6746993",
       "name": "Lingue",
       "type": "Tratto della specie",
       "source": "Languages",
-      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo."
+      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo.",
+      "extra": false
     },
     {
       "sourceId": "1789139",
       "name": "Incrementi di caratteristica dell’intrattenitore",
       "type": "Talento",
       "source": "Entertainer Ability Score Improvements",
-      "notes": "Incrementi di caratteristica scelti nel background."
+      "notes": "Incrementi di caratteristica scelti nel background.",
+      "extra": false
     },
     {
       "sourceId": "1789172",
       "name": "Musicista",
       "type": "Talento",
       "source": "Musician",
-      "notes": "Competenza in tre strumenti musicali. Al termine di un riposo breve o lungo puoi conferire Ispirazione eroica a un numero di alleati pari al bonus di competenza che ascoltano il brano."
+      "notes": "Competenza in tre strumenti musicali. Al termine di un riposo breve o lungo puoi conferire Ispirazione eroica a un numero di alleati pari al bonus di competenza che ascoltano il brano.",
+      "extra": false
     },
     {
       "sourceId": "2048517",
       "name": "Dark Bargain",
       "type": "Talento",
       "source": "Dark Bargain",
-      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo."
+      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo.",
+      "extra": true
     },
     {
       "sourceId": "2331813",
       "name": "Character Threads",
       "type": "Talento",
       "source": "Character Threads",
-      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo."
+      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo.",
+      "extra": true
     },
     {
       "sourceId": "2331889",
       "name": "Runestones",
       "type": "Talento",
       "source": "Runestones",
-      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo."
+      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo.",
+      "extra": true
     }
   ],
   "coins": [
