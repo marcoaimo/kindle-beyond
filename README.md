@@ -6,6 +6,16 @@ Mini web app a file singolo (`index.html`) per gestire una scheda D&D 2024 e un 
 
 Apri https://marcoaimo.github.io/kindle-beyond/ nel browser del Kindle e aggiungila ai segnalibri. Alla prima apertura la scheda di Ghianda è già caricata: i personaggi pubblicati sono incorporati nella pagina, quindi il Kindle non deve scaricare niente né usare D&D Beyond.
 
+La scheda ha cinque sezioni:
+
+- **Gioco** — tutto quello che serve nel turno: condizioni e concentrazione, punti ferita (danni, cure, PF temporanei, dadi vita), attacchi, usi limitati, slot, azioni bonus e reazioni, azioni comuni, riposi.
+- **Scheda** — caratteristiche e tiri salvezza, combattimento, abilità, competenze, privilegi e talenti.
+- **Magie** — incantesimi per livello con Lancia, Gratis e Rituale direttamente sulla riga.
+- **Zaino** — monete, oggetti equipaggiati e nello zaino con descrizione SRD, quantità.
+- **Diario** — background, note della campagna, personaggi del sito, dati e backup.
+
+La grafica è pensata per l'e-ink: solo nero e bianco, carattere serif, testata compatta e non fissa (niente ridisegni durante lo scorrimento), pallini pieni/vuoti per usi e slot da toccare per spendere o recuperare, etichette AZ/AB/REA per il tempo d'azione. **Modifica** apre i pannelli di modifica completi di ogni sezione.
+
 PF, slot, risorse, condizioni e note restano salvati nel browser del Kindle. Quando sul sito c'è una versione nuova del personaggio (passaggio di livello, nuovi incantesimi), in cima alla scheda compare un avviso con **Aggiorna e mantieni lo stato**: prende i nuovi dati e conserva PF persi, slot e risorse spesi, condizioni, monete, quantità degli oggetti, note e voci aggiunte a mano.
 
 Tutte le conferme sono dentro la pagina (il browser del Kindle può bloccare `alert`, `confirm` e `prompt`). Se qualcosa non funziona, la pagina mostra l'errore in alto; `kindle-test.html` (link in fondo alla scheda) verifica il browser.
@@ -26,7 +36,8 @@ Settings → Pages → *Deploy from a branch* → `main` / `(root)`. Il file `.n
 - `index.html` — l'app (HTML, CSS e JS ES5 in un solo file, per il browser datato del Kindle)
 - `kindle-test.html` — test di compatibilità del browser Kindle (JavaScript, salvataggio locale, caricamento dal sito, prompt, confirm, recupero da D&D Beyond)
 - `data/personaggi/` — personaggi pubblicati (`index.json` è l'elenco); versioni pubbliche senza testi originali EN, incorporate in `index.html` da `tools/pubblica-personaggi.py`
-- `tests/flusso-caricamento.js` — test Playwright del caricamento senza rete e dell'aggiornamento (serve un server locale: `python3 -m http.server 8765`)
+- `tests/flusso-caricamento.js` — test Playwright del caricamento senza rete e dell'aggiornamento
+- `tests/viste-v2.js` — test Playwright delle viste di gioco (slot, risorse, lanci, concentrazione, PF, zaino, riposi, modifica) (serve un server locale: `python3 -m http.server 8765`)
 - `data/incantesimi-srd.json` — i 339 incantesimi dell'SRD 5.2.1 in italiano, caricati quando si apre il glossario
 - `tools/estrai-srd.py` — rigenera glossario e incantesimi dal testo del PDF ufficiale
 

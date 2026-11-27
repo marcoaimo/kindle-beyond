@@ -14,12 +14,12 @@ const BASE = process.env.BASE || 'http://127.0.0.1:8765/';
 
   await p.goto(BASE + 'index.html'); await p.waitForTimeout(300);
   let s = await q();
-  ok(/Livello 4/.test(s.meta) && s.hp === '31 / 31' && s.init === '+2', 'prima visita: Ghianda livello 4 già aperta, senza tocchi (' + s.meta + ')');
+  ok(/Bardo 4/.test(s.meta) && s.hp === '31/31' && s.init === '+2', 'prima visita: Ghianda livello 4 già aperta, senza tocchi (' + s.meta + ')');
   ok(!(await p.isVisible('.info.update')), 'nessun avviso di aggiornamento se la scheda è già l\'ultima versione');
 
   await p.fill('#hpAmount', '10'); await p.click('[data-act=damage]');
-  await p.click('.ref-condition:has-text("Prono") input');
-  await p.click('#nav [data-num="1"]'); await p.click('[data-act=resource][data-delta="1"] >> nth=0');
+  await p.click('details.manage summary'); await p.click('.ref-condition:has-text("Prono") input');
+  await p.click('button.cast[data-act=resource][data-num="0"]');
 
   // simula una versione nuova sul sito: la revisione salvata non coincide più
   await p.evaluate(() => { const k = 'kindle-dd-sheet-v1', st = JSON.parse(localStorage.getItem(k)); st.siteRev = 'vecchia'; localStorage.setItem(k, JSON.stringify(st)); });
@@ -30,23 +30,22 @@ const BASE = process.env.BASE || 'http://127.0.0.1:8765/';
   await p.reload(); await p.waitForTimeout(300);
   await p.click('.info.update [data-act=siteupdate]');
   s = await q();
-  ok(s.hp === '21 / 31', 'aggiornamento mantiene i PF persi (' + s.hp + ')');
+  ok(s.hp === '21/31', 'aggiornamento mantiene i PF persi (' + s.hp + ')');
   ok(await p.isChecked('.ref-condition:has-text("Prono") input'), 'aggiornamento mantiene le condizioni');
   ok(!(await p.isVisible('.info.update')), 'dopo l\'aggiornamento l\'avviso sparisce');
-  await p.click('#nav [data-num="1"]');
-  ok((await p.$$eval('.uses b', e => e.map(x => x.textContent)))[0] === '3 / 4', 'aggiornamento mantiene Ispirazione bardica spesa');
+  ok((await p.$$eval('.v2 .line', e => { const l = e.find(x => x.querySelector('.ref-link') && x.querySelector('.ref-link').textContent === 'Ispirazione bardica'); return l ? l.querySelectorAll('.pip:not(.used)').length : -1; })) === 3, 'aggiornamento mantiene Ispirazione bardica spesa');
 
-  await p.click('#nav [data-num="5"]');
+  await p.click('#nav [data-num="4"]');
   ok(await p.isVisible('text=Già aggiornata all’ultima versione del sito.'), 'Background: stato della versione del sito');
   ok(!(await p.isVisible('#beyondUrl')), 'importazione da D&D Beyond chiusa nella sezione "Da computer"');
 
   // riavvio con dati salvati: nessun caricamento automatico sopra la partita in corso
   await p.reload(); await p.waitForTimeout(300); s = await q();
-  ok(s.hp === '21 / 31', 'riapertura: la partita in corso resta (' + s.hp + ')');
+  ok(s.hp === '21/31', 'riapertura: la partita in corso resta (' + s.hp + ')');
 
   // dispositivo azzerato: torna Ghianda
   await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(300); s = await q();
-  ok(s.hp === '31 / 31', 'dispositivo vuoto: Ghianda si riapre da sola');
+  ok(s.hp === '31/31', 'dispositivo vuoto: Ghianda si riapre da sola');
 
   ok(requests.length === 0, 'nessuna richiesta di rete per i personaggi ' + JSON.stringify(requests));
   ok(native.length === 0, 'nessuna finestra nativa del browser ' + JSON.stringify(native));
