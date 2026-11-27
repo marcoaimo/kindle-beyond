@@ -1,13 +1,13 @@
 {
   "version": 1,
   "importSource": "D&D Beyond #171762968",
-  "importWarnings": "Verifica CA, PF, competenze, azioni e preparazione: i calcoli coprono i casi base, non tutti i modificatori D&D Beyond.\nNomi italiani da glossario parziale; descrizioni originali EN conservate.\nImportazione sostituisce lo stato locale; nessuna sincronizzazione automatica.\nPersonalizzazioni characterValues non interpretate.\nVersione pubblica: testi originali EN rimossi.",
+  "importWarnings": "Livello 4 ricostruito dal PDF D&D Beyond: verifica sul Kindle prima di giocare.\nVersione pubblica: testi originali EN rimossi.",
   "name": "Ghianda",
   "species": "Fata",
   "className": "Bardo",
   "subclass": "Collegio del Fascino",
   "background": "Intrattenitore",
-  "level": 3,
+  "level": 4,
   "xp": 0,
   "scores": [
     8,
@@ -15,7 +15,7 @@
     14,
     12,
     10,
-    17
+    18
   ],
   "saveProf": [
     false,
@@ -80,11 +80,11 @@
   "initiativeBonus": 0,
   "speed": "9 m · Volo 9 m",
   "size": "Piccola",
-  "hp": 24,
-  "maxHp": 24,
+  "hp": 31,
+  "maxHp": 31,
   "tempHp": 0,
-  "hitDice": "3d8",
-  "hitMax": 3,
+  "hitDice": "4d8",
+  "hitMax": 4,
   "hitSpent": 0,
   "deathSuccess": 0,
   "deathFail": 0,
@@ -236,7 +236,7 @@
     {
       "sourceId": "9414002",
       "name": "Ispirazione bardica",
-      "max": 3,
+      "max": 4,
       "spent": 0,
       "reset": "Riposo lungo",
       "notes": "Azione bonus: conferisci a una creatura che può vederti o sentirti entro 18 m un dado di ispirazione; entro un’ora può aggiungerlo a una prova con d20 fallita."
@@ -260,7 +260,7 @@
       "spent": 0
     },
     {
-      "max": 2,
+      "max": 3,
       "spent": 0
     },
     {
@@ -349,6 +349,25 @@
       "freeUsed": 0,
       "freeReset": 0,
       "notes": "TS Saggezza: 1d6 danni psichici e svantaggio al prossimo tiro per colpire prima della fine del prossimo turno del bersaglio. Danno crescente ai livelli 5, 11 e 17."
+    },
+    {
+      "sourceId": "srd-Benedizione",
+      "name": "Benedizione",
+      "level": 1,
+      "casting": "Azione",
+      "range": "9 metri",
+      "duration": "Concentrazione, fino a 1 minuto",
+      "components": "V, S, M (un simbolo sacro del valore di 5 mo o più)",
+      "school": "Ammaliamento",
+      "concentration": true,
+      "ritual": false,
+      "material": true,
+      "prepared": true,
+      "slotAllowed": true,
+      "freeMax": 1,
+      "freeUsed": 0,
+      "freeReset": 2,
+      "notes": "Fey Touched: sempre preparato; un lancio gratuito per riposo lungo."
     },
     {
       "sourceId": "2618964",
@@ -503,6 +522,25 @@
       "notes": "Tre duplicati illusori possono intercettare gli attacchi contro di te."
     },
     {
+      "sourceId": "srd-Passo velato",
+      "name": "Passo velato",
+      "level": 2,
+      "casting": "Azione bonus",
+      "range": "Incantatore",
+      "duration": "Istantanea",
+      "components": "V",
+      "school": "Evocazione",
+      "concentration": false,
+      "ritual": false,
+      "material": false,
+      "prepared": true,
+      "slotAllowed": true,
+      "freeMax": 1,
+      "freeUsed": 0,
+      "freeReset": 2,
+      "notes": "Fey Touched: sempre preparato; un lancio gratuito per riposo lungo."
+    },
+    {
       "sourceId": "2619061",
       "name": "Silenzio",
       "level": 2,
@@ -648,7 +686,7 @@
       "name": "Musicista",
       "type": "Talento",
       "source": "Musician",
-      "notes": "Competenza in tre strumenti musicali. Al termine di un riposo breve o lungo puoi conferire Ispirazione eroica a un numero di alleati pari al bonus di competenza che ascoltano il brano.",
+      "notes": "Competenza in tre strumenti musicali. Al termine di un riposo breve o lungo puoi conferire Ispirazione eroica a un numero di alleati pari al bonus di competenza (2) che ascoltano il brano.",
       "extra": false
     },
     {
@@ -674,6 +712,22 @@
       "source": "Runestones",
       "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo.",
       "extra": true
+    },
+    {
+      "sourceId": "asi-4",
+      "name": "Aumento dei punteggi di caratteristica",
+      "type": "Privilegio di classe",
+      "source": "Ability Score Improvement",
+      "notes": "Al 4º livello: aumento dei punteggi di caratteristica oppure un talento a scelta. Scelto: Fey Touched (+1 Carisma).",
+      "extra": false
+    },
+    {
+      "sourceId": "fey-touched",
+      "name": "Fey Touched",
+      "type": "Talento",
+      "source": "Fey Touched",
+      "notes": "Talento: +1 a Intelligenza, Saggezza o Carisma. Hai sempre preparati Passo velato e un incantesimo di 1º livello di Divinazione o Ammaliamento; puoi lanciarli una volta ciascuno per riposo lungo senza slot, oppure con gli slot. Usano la caratteristica aumentata dal talento.\nScelte: Carisma, Benedizione.",
+      "extra": false
     }
   ],
   "coins": [
@@ -847,7 +901,7 @@
   "appearance": "",
   "story": "",
   "traits": "",
-  "languages": "Silvano, Comune",
+  "languages": "Comune, Nanico, Silvano",
   "allies": "",
   "notes": ""
 }
