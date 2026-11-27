@@ -4,21 +4,18 @@ Mini web app a file singolo (`index.html`) per gestire una scheda D&D 2024 e un 
 
 ## Usarla sul Kindle
 
-1. Apri il browser del Kindle su https://marcoaimo.github.io/kindle-beyond/ e aggiungi la pagina ai segnalibri.
-2. Tocca **Carica un personaggio dal sito** e scegli il personaggio. In alternativa apri direttamente `…/kindle-beyond/?pg=ghianda`.
-3. Gioca: PF, slot, risorse, condizioni e note restano salvati nel browser del Kindle.
+Apri https://marcoaimo.github.io/kindle-beyond/ nel browser del Kindle e aggiungila ai segnalibri. Alla prima apertura la scheda di Ghianda è già caricata: i personaggi pubblicati sono incorporati nella pagina, quindi il Kindle non deve scaricare niente né usare D&D Beyond.
 
-Quando il personaggio cambia (passaggio di livello, nuovi incantesimi), ripeti il punto 2: la scheda propone **Aggiorna e mantieni lo stato**, che prende i nuovi dati e conserva PF persi, slot e risorse spesi, condizioni, monete, quantità degli oggetti, note e voci aggiunte a mano.
+PF, slot, risorse, condizioni e note restano salvati nel browser del Kindle. Quando sul sito c'è una versione nuova del personaggio (passaggio di livello, nuovi incantesimi), in cima alla scheda compare un avviso con **Aggiorna e mantieni lo stato**: prende i nuovi dati e conserva PF persi, slot e risorse spesi, condizioni, monete, quantità degli oggetti, note e voci aggiunte a mano.
 
-Se qualcosa non funziona, la pagina mostra l'errore in alto. `kindle-test.html` (link in fondo alla scheda) verifica JavaScript, salvataggio, caricamento dal sito e D&D Beyond.
-
-Tutte le conferme sono dentro la pagina: il browser del Kindle può bloccare le finestre `alert`, `confirm` e `prompt`.
+Tutte le conferme sono dentro la pagina (il browser del Kindle può bloccare `alert`, `confirm` e `prompt`). Se qualcosa non funziona, la pagina mostra l'errore in alto; `kindle-test.html` (link in fondo alla scheda) verifica il browser.
 
 ## Pubblicare o aggiornare un personaggio
 
-1. Da computer, in *Background e note*: importa il JSON di D&D Beyond (*Apri JSON originale* → copia → *Importa JSON*).
-2. Controlla la scheda, poi *Dati e backup → Esporta per il sito*: produce una copia senza testi originali inglesi e con lo stato di gioco azzerato.
-3. Salvala come `data/personaggi/<nome>.json`, aggiungi la voce a `data/personaggi/index.json`, commit e push.
+1. Da computer, nella scheda: *Background e note → Da computer* → importa il JSON di D&D Beyond (*Apri JSON originale*, copia, *Importa JSON*).
+2. Controlla la scheda, poi *Dati e backup → Esporta per il sito*: copia senza testi originali inglesi e con lo stato di gioco azzerato.
+3. Salvala come `data/personaggi/<nome>.json` e aggiungi la voce a `data/personaggi/index.json`.
+4. Lancia `python3 tools/pubblica-personaggi.py` (incorpora i personaggi in `index.html`), poi commit e push.
 
 ## Pubblicazione su GitHub Pages
 
@@ -28,8 +25,8 @@ Settings → Pages → *Deploy from a branch* → `main` / `(root)`. Il file `.n
 
 - `index.html` — l'app (HTML, CSS e JS ES5 in un solo file, per il browser datato del Kindle)
 - `kindle-test.html` — test di compatibilità del browser Kindle (JavaScript, salvataggio locale, caricamento dal sito, prompt, confirm, recupero da D&D Beyond)
-- `data/personaggi/` — personaggi pubblicati (`index.json` è l'elenco); versioni pubbliche senza testi originali EN
-- `tests/flusso-caricamento.js` — test Playwright del caricamento e dell'aggiornamento (serve un server locale: `python3 -m http.server 8765`)
+- `data/personaggi/` — personaggi pubblicati (`index.json` è l'elenco); versioni pubbliche senza testi originali EN, incorporate in `index.html` da `tools/pubblica-personaggi.py`
+- `tests/flusso-caricamento.js` — test Playwright del caricamento senza rete e dell'aggiornamento (serve un server locale: `python3 -m http.server 8765`)
 - `data/incantesimi-srd.json` — i 339 incantesimi dell'SRD 5.2.1 in italiano, caricati quando si apre il glossario
 - `tools/estrai-srd.py` — rigenera glossario e incantesimi dal testo del PDF ufficiale
 
