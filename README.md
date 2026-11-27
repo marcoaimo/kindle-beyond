@@ -32,7 +32,9 @@ Settings → Pages → *Deploy from a branch* → `main` / `(root)`. Il file `.n
 
 ## Glossario
 
-Il glossario contiene il testo ufficiale italiano dell'SRD 5.2.1: le 152 voci del *Glossario delle regole* (condizioni, azioni, regole) incorporate nella pagina, più i 339 incantesimi in un file a parte. Gli incantesimi del personaggio presenti nell'SRD mostrano il testo ufficiale; quelli fuori SRD restano con le note della scheda.
+Il glossario contiene il testo ufficiale italiano dell'SRD 5.2.1: le 152 voci del *Glossario delle regole* (condizioni, azioni, regole) e l'equipaggiamento (105 oggetti, 38 armi, 13 armature, proprietà e padronanze delle armi) incorporati nella pagina, più i 339 incantesimi in un file a parte. Gli oggetti dell'inventario mostrano la descrizione ufficiale; nomi diversi dall'SRD sono collegati con `eqAlias` (es. Cornamusa → Strumento musicale).
+
+Le voci che non sono nell'SRD (regole di campagna, talenti di altri manuali) hanno sintesi e nomi italiani scritti per la scheda, non ufficiali. Gli incantesimi del personaggio presenti nell'SRD mostrano il testo ufficiale; quelli fuori SRD restano con le note della scheda.
 
 Per aggiornarlo: estrai il testo dal PDF in `fonti/` (ignorata da git) e lancia `python3 tools/estrai-srd.py fonti/IT_SRD_CC_v5.2.1.pdf.txt`.
 

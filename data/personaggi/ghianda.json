@@ -109,7 +109,7 @@
       "attack": "+4",
       "damage": "1d4+2 perforanti",
       "range": "Mischia 1,5 m · lancio 6 m / 18 m",
-      "notes": "Proprietà: accurata, leggera, da lancio.",
+      "notes": "Proprietà: accurata, leggera, lancio. Padronanza: Graffio (serve un privilegio come Padronanza d’armi).",
       "extra": false
     },
     {
@@ -119,7 +119,7 @@
       "attack": "+4",
       "damage": "1d4 perforanti",
       "range": "Mischia 1,5 m · lancio 6 m / 18 m",
-      "notes": "Attacco extra con un’altra arma leggera, come azione bonus dopo l’azione Attacco: il modificatore di caratteristica non si aggiunge ai danni (salvo che sia negativo).\nProprietà: accurata, leggera, da lancio.",
+      "notes": "Attacco extra con un’altra arma leggera, come azione bonus dopo l’azione Attacco: il modificatore di caratteristica non si aggiunge ai danni (salvo che sia negativo).\nProprietà: accurata, leggera, lancio. Padronanza: Graffio (serve un privilegio come Padronanza d’armi).",
       "extra": false
     },
     {
@@ -129,7 +129,7 @@
       "attack": "+4",
       "damage": "1d4+2 contundenti",
       "range": "9 m / 36 m",
-      "notes": "Proprietà: munizioni.",
+      "notes": "Proprietà: munizioni. Padronanza: Lentezza (serve un privilegio come Padronanza d’armi).",
       "extra": false
     },
     {
@@ -175,72 +175,72 @@
     },
     {
       "sourceId": "11522175",
-      "name": "Initiate a Circle Spell",
+      "name": "Avviare un incantesimo di circolo",
       "type": "Azione",
       "attack": "",
       "damage": "",
       "range": "",
-      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo.",
+      "notes": "Con l’azione Magia avvii il lancio di un incantesimo di circolo: scegli l’opzione di circolo e rispettane i requisiti. Finché il lancio non è completo devi mantenere la concentrazione.",
       "extra": true
     },
     {
       "sourceId": "11522196",
-      "name": "Circle Spell: Augment",
+      "name": "Incantesimo di circolo: Amplificare",
       "type": "Altro",
       "attack": "",
       "damage": "",
       "range": "",
-      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo.",
+      "notes": "Per un incantesimo con gittata di almeno 1,5 m: la gittata aumenta di 300 m per ogni incantatore secondario, fino a 1,5 km in più.",
       "extra": true
     },
     {
       "sourceId": "11522216",
-      "name": "Circle Spell: Distribute",
+      "name": "Incantesimo di circolo: Distribuire",
       "type": "Altro",
       "attack": "",
       "damage": "",
       "range": "",
-      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo.",
+      "notes": "Per un incantesimo a concentrazione: tu e gli incantatori secondari potete tutti mantenere la concentrazione; l’effetto dura finché almeno uno di voi la mantiene.",
       "extra": true
     },
     {
       "sourceId": "11522217",
-      "name": "Circle Spell: Expand",
+      "name": "Incantesimo di circolo: Espandere",
       "type": "Altro",
       "attack": "",
       "damage": "",
       "range": "",
-      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo.",
+      "notes": "Per un incantesimo ad area: una dimensione dell’area aumenta di 3 m per ogni incantatore secondario. Ognuno spende uno slot, che non si consuma se l’incantesimo fallisce.",
       "extra": true
     },
     {
       "sourceId": "11522273",
-      "name": "Circle Spell: Prolong",
+      "name": "Incantesimo di circolo: Prolungare",
       "type": "Altro",
       "attack": "",
       "damage": "",
       "range": "",
-      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo.",
+      "notes": "Per un incantesimo che dura 1 minuto o più: la durata aumenta di 1 ora con 1–3 incantatori secondari, di 8 ore con 4–6, di 24 ore con 7 o più. Ognuno spende uno slot, che non si consuma se l’incantesimo fallisce.",
       "extra": true
     },
     {
       "sourceId": "11522287",
-      "name": "Circle Spell: Safeguard",
+      "name": "Incantesimo di circolo: Proteggere",
       "type": "Altro",
       "attack": "",
       "damage": "",
       "range": "",
-      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo.",
+      "notes": "Per un incantesimo ad area: crei una zona sicura di cubi da 1,5 m contigui, pari al tuo modificatore da incantatore più il numero di incantatori secondari (minimo 1). Si sposta con l’area.",
       "extra": true
     },
     {
       "sourceId": "11522290",
-      "name": "Circle Spell: Supplant",
+      "name": "Incantesimo di circolo: Sostituire",
       "type": "Altro",
       "attack": "",
       "damage": "",
       "range": "",
-      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo.",
+      "notes": "Per un incantesimo che consuma una componente materiale con un costo: il costo minimo scende di 50 mo per ogni incantatore secondario, che spende uno slot di livello pari o superiore (non consumato se l’incantesimo fallisce).",
       "extra": true
     }
   ],
@@ -738,26 +738,26 @@
     },
     {
       "sourceId": "2048517",
-      "name": "Dark Bargain",
+      "name": "Patto oscuro",
       "type": "Talento",
       "source": "Dark Bargain",
-      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo.",
+      "notes": "A discrezione del DM puoi stringere un patto oscuro.",
       "extra": true
     },
     {
       "sourceId": "2331813",
-      "name": "Character Threads",
+      "name": "Fili del personaggio",
       "type": "Talento",
       "source": "Character Threads",
-      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo.",
+      "notes": "Aspetti aggiunti al personaggio in qualunque momento della carriera, con un obiettivo specifico a breve o lungo termine.",
       "extra": true
     },
     {
       "sourceId": "2331889",
-      "name": "Runestones",
+      "name": "Pietre runiche",
       "type": "Talento",
       "source": "Runestones",
-      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo.",
+      "notes": "All’inizio della campagna Northlands Saga ogni giocatore pesca a caso una pietra runica.",
       "extra": true
     }
   ],
