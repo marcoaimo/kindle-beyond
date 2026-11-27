@@ -1,7 +1,9 @@
 {
   "version": 1,
+  "siteId": "",
+  "siteRev": "",
   "importSource": "D&D Beyond #171762968",
-  "importWarnings": "Livello 4 ricostruito dal PDF D&D Beyond: verifica sul Kindle prima di giocare.\nVersione pubblica: testi originali EN rimossi.",
+  "importWarnings": "Verifica CA, PF, competenze, azioni e preparazione: i calcoli coprono i casi base, non tutti i modificatori D&D Beyond.\nSe il personaggio è già sul dispositivo puoi aggiornarlo mantenendo lo stato di gioco.\nPersonalizzazioni characterValues non interpretate.\nVersione pubblica: testi originali EN rimossi.",
   "name": "Ghianda",
   "species": "Fata",
   "className": "Bardo",
@@ -107,7 +109,17 @@
       "attack": "+4",
       "damage": "1d4+2 perforanti",
       "range": "Mischia 1,5 m · lancio 6 m / 18 m",
-      "notes": "Accurata, leggera, da lancio.",
+      "notes": "Proprietà: accurata, leggera, da lancio.",
+      "extra": false
+    },
+    {
+      "sourceId": "1097998813-off",
+      "name": "Pugnale (seconda arma)",
+      "type": "Azione bonus",
+      "attack": "+4",
+      "damage": "1d4 perforanti",
+      "range": "Mischia 1,5 m · lancio 6 m / 18 m",
+      "notes": "Attacco extra con un’altra arma leggera, come azione bonus dopo l’azione Attacco: il modificatore di caratteristica non si aggiunge ai danni (salvo che sia negativo).\nProprietà: accurata, leggera, da lancio.",
       "extra": false
     },
     {
@@ -117,7 +129,7 @@
       "attack": "+4",
       "damage": "1d4+2 contundenti",
       "range": "9 m / 36 m",
-      "notes": "Munizioni: proiettili da fionda.",
+      "notes": "Proprietà: munizioni.",
       "extra": false
     },
     {
@@ -299,7 +311,7 @@
       "level": 0,
       "casting": "Azione",
       "range": "3 m",
-      "duration": "1 min",
+      "duration": "1 minuto",
       "components": "S, M",
       "school": "Ammaliamento",
       "concentration": true,
@@ -317,7 +329,7 @@
       "name": "Artificio druidico",
       "level": 0,
       "casting": "Azione",
-      "range": "9 metri",
+      "range": "9 m",
       "duration": "Istantanea",
       "components": "V, S",
       "school": "Trasmutazione",
@@ -336,7 +348,7 @@
       "name": "Beffa crudele",
       "level": 0,
       "casting": "Azione",
-      "range": "18 metri",
+      "range": "18 m",
       "duration": "Istantanea",
       "components": "V",
       "school": "Ammaliamento",
@@ -351,13 +363,32 @@
       "notes": "TS Saggezza: 1d6 danni psichici e svantaggio al prossimo tiro per colpire prima della fine del prossimo turno del bersaglio. Danno crescente ai livelli 5, 11 e 17."
     },
     {
-      "sourceId": "srd-Benedizione",
+      "sourceId": "2619008",
+      "name": "Mano magica",
+      "level": 0,
+      "casting": "Azione",
+      "range": "9 m",
+      "duration": "1 minuto",
+      "components": "V, S",
+      "school": "Evocazione",
+      "concentration": false,
+      "ritual": false,
+      "material": false,
+      "prepared": true,
+      "slotAllowed": false,
+      "freeMax": 0,
+      "freeUsed": 0,
+      "freeReset": 0,
+      "notes": ""
+    },
+    {
+      "sourceId": "2618933",
       "name": "Benedizione",
       "level": 1,
       "casting": "Azione",
-      "range": "9 metri",
-      "duration": "Concentrazione, fino a 1 minuto",
-      "components": "V, S, M (un simbolo sacro del valore di 5 mo o più)",
+      "range": "9 m",
+      "duration": "1 minuto",
+      "components": "V, S, M",
       "school": "Ammaliamento",
       "concentration": true,
       "ritual": false,
@@ -367,14 +398,14 @@
       "freeMax": 1,
       "freeUsed": 0,
       "freeReset": 2,
-      "notes": "Fey Touched: sempre preparato; un lancio gratuito per riposo lungo."
+      "notes": ""
     },
     {
       "sourceId": "2618964",
       "name": "Charme su persone",
       "level": 1,
       "casting": "Azione",
-      "range": "9 metri",
+      "range": "9 m",
       "duration": "1 ora",
       "components": "V, S",
       "school": "Ammaliamento",
@@ -392,9 +423,9 @@
       "sourceId": "2619097",
       "name": "Individuazione del magico",
       "level": 1,
-      "casting": "Azione o rituale",
-      "range": "Incantatore",
-      "duration": "Concentrazione, fino a 10 minuti",
+      "casting": "Azione",
+      "range": "Personale",
+      "duration": "10 minuti",
       "components": "V, S",
       "school": "Divinazione",
       "concentration": true,
@@ -412,8 +443,8 @@
       "name": "Luminescenza",
       "level": 1,
       "casting": "Azione",
-      "range": "18 metri",
-      "duration": "Concentrazione, fino a 1 minuto",
+      "range": "18 m",
+      "duration": "1 minuto",
       "components": "V",
       "school": "Invocazione",
       "concentration": true,
@@ -431,7 +462,7 @@
       "name": "Parola guaritrice",
       "level": 1,
       "casting": "Azione bonus",
-      "range": "18 metri",
+      "range": "18 m",
       "duration": "Istantanea",
       "components": "V",
       "school": "Abiurazione",
@@ -450,7 +481,7 @@
       "name": "Sussurri dissonanti",
       "level": 1,
       "casting": "Azione",
-      "range": "18 metri",
+      "range": "18 m",
       "duration": "Istantanea",
       "components": "V",
       "school": "Ammaliamento",
@@ -469,9 +500,9 @@
       "name": "Aiuto",
       "level": 2,
       "casting": "Azione",
-      "range": "9 metri",
+      "range": "9 m",
       "duration": "8 ore",
-      "components": "V, S, M (una striscia di tessuto bianco)",
+      "components": "V, S, M",
       "school": "Abiurazione",
       "concentration": false,
       "ritual": false,
@@ -489,7 +520,7 @@
       "level": 2,
       "casting": "Azione",
       "range": "18 m",
-      "duration": "1 min",
+      "duration": "1 minuto",
       "components": "V, S, M",
       "school": "Illusione",
       "concentration": true,
@@ -507,7 +538,7 @@
       "name": "Immagine speculare",
       "level": 2,
       "casting": "Azione",
-      "range": "Incantatore",
+      "range": "Personale",
       "duration": "1 minuto",
       "components": "V, S",
       "school": "Illusione",
@@ -522,11 +553,11 @@
       "notes": "Tre duplicati illusori possono intercettare gli attacchi contro di te."
     },
     {
-      "sourceId": "srd-Passo velato",
+      "sourceId": "2619133",
       "name": "Passo velato",
       "level": 2,
       "casting": "Azione bonus",
-      "range": "Incantatore",
+      "range": "Personale",
       "duration": "Istantanea",
       "components": "V",
       "school": "Evocazione",
@@ -538,15 +569,15 @@
       "freeMax": 1,
       "freeUsed": 0,
       "freeReset": 2,
-      "notes": "Fey Touched: sempre preparato; un lancio gratuito per riposo lungo."
+      "notes": ""
     },
     {
       "sourceId": "2619061",
       "name": "Silenzio",
       "level": 2,
-      "casting": "Azione o rituale",
-      "range": "36 metri",
-      "duration": "Concentrazione, fino a 10 minuti",
+      "casting": "Azione",
+      "range": "36 m",
+      "duration": "10 minuti",
       "components": "V, S",
       "school": "Illusione",
       "concentration": true,
@@ -590,7 +621,7 @@
       "name": "Tratti base del bardo",
       "type": "Privilegio di classe",
       "source": "Core Bard Traits",
-      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo.",
+      "notes": "Dado vita d8. Competenze: tiri salvezza su Destrezza e Carisma, tre abilità, armi semplici, tre strumenti musicali, armature leggere. Caratteristica primaria: Carisma.",
       "extra": false
     },
     {
@@ -622,7 +653,15 @@
       "name": "Sottoclasse del bardo",
       "type": "Privilegio di classe",
       "source": "Bard Subclass",
-      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo.",
+      "notes": "Al 3º livello scegli una sottoclasse del bardo e ne ottieni i privilegi ai livelli indicati.",
+      "extra": false
+    },
+    {
+      "sourceId": "10292183",
+      "name": "Aumento dei punteggi di caratteristica",
+      "type": "Privilegio di classe",
+      "source": "Ability Score Improvement",
+      "notes": "Al 4º livello: aumento dei punteggi di caratteristica oppure un talento a scelta.",
       "extra": false
     },
     {
@@ -662,7 +701,7 @@
       "name": "Incrementi dei punteggi di caratteristica",
       "type": "Tratto della specie",
       "source": "Ability Score Increases",
-      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo.",
+      "notes": "Alla creazione: +2 a una caratteristica e +1 a un’altra, oppure +1 a tre caratteristiche diverse (massimo 20).",
       "extra": false
     },
     {
@@ -670,7 +709,7 @@
       "name": "Lingue",
       "type": "Tratto della specie",
       "source": "Languages",
-      "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo.",
+      "notes": "Comune e un’altra lingua concordata con il DM.",
       "extra": false
     },
     {
@@ -686,7 +725,15 @@
       "name": "Musicista",
       "type": "Talento",
       "source": "Musician",
-      "notes": "Competenza in tre strumenti musicali. Al termine di un riposo breve o lungo puoi conferire Ispirazione eroica a un numero di alleati pari al bonus di competenza (2) che ascoltano il brano.",
+      "notes": "Competenza in tre strumenti musicali. Al termine di un riposo breve o lungo puoi conferire Ispirazione eroica a un numero di alleati pari al bonus di competenza che ascoltano il brano.",
+      "extra": false
+    },
+    {
+      "sourceId": "1874753",
+      "name": "Fey Touched",
+      "type": "Talento",
+      "source": "Fey Touched",
+      "notes": "Talento: +1 a Intelligenza, Saggezza o Carisma. Hai sempre preparati Passo velato e un incantesimo di 1º livello di Divinazione o Ammaliamento; puoi lanciarli una volta ciascuno per riposo lungo senza slot, oppure con gli slot. Usano la caratteristica aumentata dal talento.",
       "extra": false
     },
     {
@@ -712,22 +759,6 @@
       "source": "Runestones",
       "notes": "Testo completo non incluso nella versione pubblica: reimporta da D&D Beyond per averlo sul dispositivo.",
       "extra": true
-    },
-    {
-      "sourceId": "asi-4",
-      "name": "Aumento dei punteggi di caratteristica",
-      "type": "Privilegio di classe",
-      "source": "Ability Score Improvement",
-      "notes": "Al 4º livello: aumento dei punteggi di caratteristica oppure un talento a scelta. Scelto: Fey Touched (+1 Carisma).",
-      "extra": false
-    },
-    {
-      "sourceId": "fey-touched",
-      "name": "Fey Touched",
-      "type": "Talento",
-      "source": "Fey Touched",
-      "notes": "Talento: +1 a Intelligenza, Saggezza o Carisma. Hai sempre preparati Passo velato e un incantesimo di 1º livello di Divinazione o Ammaliamento; puoi lanciarli una volta ciascuno per riposo lungo senza slot, oppure con gli slot. Usano la caratteristica aumentata dal talento.\nScelte: Carisma, Benedizione.",
-      "extra": false
     }
   ],
   "coins": [
@@ -901,7 +932,7 @@
   "appearance": "",
   "story": "",
   "traits": "",
-  "languages": "Comune, Nanico, Silvano",
+  "languages": "Silvano, Comune",
   "allies": "",
   "notes": ""
 }
