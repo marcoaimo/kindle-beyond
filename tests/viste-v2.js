@@ -62,6 +62,12 @@ const BASE = process.env.BASE || 'http://127.0.0.1:8765/';
   // riposo lungo ripristina tutto
   await tab(0); await p.click('[data-act=longrest]'); await p.click('#dlgButtons button:text-is("Riposo lungo")');
   ok(await filled('Ispirazione bardica') === 4 && await filled('2º livello') === 3 && (await p.textContent('#quickHP')).startsWith('31/31'), 'riposo lungo: PF, slot e risorse ripristinati');
+  // scheda PDF: anteprima di stampa
+  await tab(4); await p.click('[data-act=printopen]');
+  ok(await p.$$eval('.pv-page', e => e.length) === 3 && await p.evaluate(() => getComputedStyle(document.getElementById('content')).display) === 'none', 'anteprima di stampa: 3 pagine, app nascosta');
+  ok((await p.textContent('#printPages')).includes('Frantumare') && (await p.textContent('#printPages')).includes('Armatura di cuoio'), 'anteprima con incantesimi ed equipaggiamento');
+  await p.click('[data-act=printclose]');
+  ok(await p.evaluate(() => getComputedStyle(document.getElementById('content')).display) !== 'none', 'Chiudi torna alla scheda');
   // modalità Modifica su ogni scheda
   await p.click('#editBtn');
   for (let i = 0; i < 5; i++) { await tab(i); ok(await p.$$eval('main input, main select, main textarea', e => e.length) > 0, 'Modifica disponibile nella scheda ' + i); }

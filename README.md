@@ -14,6 +14,8 @@ La scheda ha cinque sezioni:
 - **Zaino** — monete, oggetti equipaggiati e nello zaino con descrizione SRD, quantità.
 - **Diario** — background, note della campagna, personaggi del sito, dati e backup.
 
+**Scheda PDF**: da computer o telefono, *Diario → Dati e backup → Scheda PDF* (oppure in fondo a *Scheda*) apre un'anteprima A4 in tre pagine (scheda, incantesimi, equipaggiamento e note), come quella di D&D Beyond; *Stampa o salva PDF* → «Salva come PDF». Il Kindle non stampa.
+
 La grafica è pensata per l'e-ink: solo nero e bianco, carattere serif, testata compatta e non fissa (niente ridisegni durante lo scorrimento), pallini pieni/vuoti per usi e slot da toccare per spendere o recuperare, etichette AZ/AB/REA per il tempo d'azione. **Modifica** apre i pannelli di modifica completi di ogni sezione.
 
 PF, slot, risorse, condizioni e note restano salvati nel browser del Kindle. Quando sul sito c'è una versione nuova del personaggio (passaggio di livello, nuovi incantesimi), in cima alla scheda compare un avviso con **Aggiorna e mantieni lo stato**: prende i nuovi dati e conserva PF persi, slot e risorse spesi, condizioni, monete, quantità degli oggetti, note e voci aggiunte a mano.
