@@ -306,25 +306,6 @@
   ],
   "spells": [
     {
-      "sourceId": "2618924",
-      "name": "Amicizia",
-      "level": 0,
-      "casting": "Azione",
-      "range": "3 m",
-      "duration": "1 minuto",
-      "components": "S, M",
-      "school": "Ammaliamento",
-      "concentration": true,
-      "ritual": false,
-      "material": true,
-      "prepared": true,
-      "slotAllowed": false,
-      "freeMax": 0,
-      "freeUsed": 0,
-      "freeReset": 0,
-      "notes": "Una creatura visibile effettua un TS Saggezza; se fallisce è affascinata per la durata. Riesce automaticamente se non è umanoide, se lo stai combattendo o se l’hai già bersagliato nelle ultime 24 ore. Termina se subisce danni o se attacchi, infliggi danni o imponi un TS."
-    },
-    {
       "sourceId": "2080",
       "name": "Artificio druidico",
       "level": 0,
@@ -361,6 +342,25 @@
       "freeUsed": 0,
       "freeReset": 0,
       "notes": "TS Saggezza: 1d6 danni psichici e svantaggio al prossimo tiro per colpire prima della fine del prossimo turno del bersaglio. Danno crescente ai livelli 5, 11 e 17."
+    },
+    {
+      "sourceId": "2619039",
+      "name": "Illusione minore",
+      "level": 0,
+      "casting": "Azione",
+      "range": "9 m",
+      "duration": "1 minuto",
+      "components": "S, M",
+      "school": "Illusione",
+      "concentration": false,
+      "ritual": false,
+      "material": true,
+      "prepared": true,
+      "slotAllowed": false,
+      "freeMax": 0,
+      "freeUsed": 0,
+      "freeReset": 0,
+      "notes": ""
     },
     {
       "sourceId": "2619008",
@@ -516,7 +516,7 @@
     },
     {
       "sourceId": "2618854",
-      "name": "Forza fantasma",
+      "name": "Allucinazione di forza",
       "level": 2,
       "casting": "Azione",
       "range": "18 m",
@@ -532,6 +532,25 @@
       "freeUsed": 0,
       "freeReset": 0,
       "notes": "TS Intelligenza: crea un’illusione nella mente del bersaglio; può infliggere 2d8 danni psichici per round. Il bersaglio può esaminare l’illusione."
+    },
+    {
+      "sourceId": "2619017",
+      "name": "Frantumare",
+      "level": 2,
+      "casting": "Azione",
+      "range": "18 m",
+      "duration": "Istantanea",
+      "components": "V, S, M",
+      "school": "Invocazione",
+      "concentration": false,
+      "ritual": false,
+      "material": true,
+      "prepared": true,
+      "slotAllowed": true,
+      "freeMax": 0,
+      "freeUsed": 0,
+      "freeReset": 0,
+      "notes": ""
     },
     {
       "sourceId": "2619060",
