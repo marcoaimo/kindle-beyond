@@ -19,6 +19,7 @@ const BASE = process.env.BASE || 'http://127.0.0.1:8765/';
   ok(await p.evaluate(() => getComputedStyle(document.getElementById('appHeader')).position) === 'static', 'testata non fissa (niente ridisegni su e-ink)');
   ok(await p.evaluate(() => document.getElementById('appHeader').offsetHeight) < 180, 'testata compatta (' + await p.evaluate(() => document.getElementById('appHeader').offsetHeight) + ' px)');
 
+  ok(await p.evaluate(() => { const r = document.querySelector('.hprow'); return r && r.querySelector('#hpAmount') && r.querySelector('[data-path=tempHp]') && r.getBoundingClientRect().height < 60; }), 'Gioco: danni, cure e PF temporanei su una riga');
   // Gioco: slot con i pallini
   ok(await filled('1º livello') === 4, 'slot di 1º livello: 4 pallini pieni');
   await p.click('.v2 .line:has(.label:text-is("1º livello")) .pip >> nth=0');
@@ -62,6 +63,17 @@ const BASE = process.env.BASE || 'http://127.0.0.1:8765/';
   ok(/× 19/.test(await p.textContent('.v2 .line:has(.ref-link:text-is("Proiettili da fionda"))')), 'munizioni: 20 → 19');
   await p.click('[data-act=itemnew]'); await p.fill('#newItemName', 'Corda di canapa'); await p.fill('#newItemQty', '2'); await p.click('[data-act=itemadd]');
   ok(/× 2/.test(await p.textContent('.v2 .line:has(.ref-link:text-is("Corda di canapa"))')) && !(await p.isVisible('#newItemName')), 'Aggiungi oggetto dallo Zaino senza Modifica');
+  // dettaglio oggetto: modifica, sintonia
+  await p.click('.v2 .line .ref-link:text-is("Corda di canapa")');
+  ok(await p.isVisible('#refBody .itemedit'), 'dettaglio oggetto con editor');
+  await p.fill('#refBody input[data-path$=".name"]', 'Bacchetta'); await p.dispatchEvent('#refBody input[data-path$=".name"]', 'change');
+  ok(await p.isDisabled('#refBody input[data-path$=".attuned"]'), 'In sintonia disattivato finché non richiede sintonia');
+  await p.click('#refBody input[data-path$=".attunement"]'); await p.click('#refBody input[data-path$=".attuned"]');
+  await p.click('[data-act=itemdone]');
+  ok((await p.textContent('.v2 .line:has(.ref-link:text-is("Bacchetta"))')).includes('in sintonia') && (await p.textContent('.v2 h2:has-text("Sintonia")')).includes('2 su 3'), 'oggetto rinominato e in sintonia (2 su 3)');
+  await p.click('.v2 .line .ref-link:text-is("Bacchetta")'); await p.click('[data-act=itemdel]'); await p.click('#dlgButtons button:text-is("Elimina")');
+  ok(!(await p.isVisible('.v2 .ref-link:text-is("Bacchetta")')) && !(await p.isVisible('#refOverlay')), 'oggetto eliminato dal dettaglio');
+  ok(await p.evaluate(() => document.documentElement.className.indexOf('nogap') < 0), 'browser moderno: nessuna riserva per gap');
   // Scheda
   await tab(2);
   ok(await p.$$eval('.medal', e => e.length) === 6, 'sei medaglioni delle caratteristiche');
