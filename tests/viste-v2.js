@@ -60,6 +60,8 @@ const BASE = process.env.BASE || 'http://127.0.0.1:8765/';
   ok(await p.inputValue('input[data-path="attune.0"]') === 'Occhiali del Vero' && await p.$$eval('.att .dot.on', e => e.length) === 1, 'sintonia: Occhiali del Vero, 1 su 3');
   await p.click('.v2 .line:has(.ref-link:text-is("Proiettili da fionda")) button[data-delta="-1"]');
   ok(/× 19/.test(await p.textContent('.v2 .line:has(.ref-link:text-is("Proiettili da fionda"))')), 'munizioni: 20 → 19');
+  await p.click('[data-act=itemnew]'); await p.fill('#newItemName', 'Corda di canapa'); await p.fill('#newItemQty', '2'); await p.click('[data-act=itemadd]');
+  ok(/× 2/.test(await p.textContent('.v2 .line:has(.ref-link:text-is("Corda di canapa"))')) && !(await p.isVisible('#newItemName')), 'Aggiungi oggetto dallo Zaino senza Modifica');
   // Scheda
   await tab(2);
   ok(await p.$$eval('.medal', e => e.length) === 6, 'sei medaglioni delle caratteristiche');
