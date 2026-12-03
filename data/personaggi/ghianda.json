@@ -174,6 +174,16 @@
    "resourceId": "9414002"
   },
   {
+   "sourceId": "musician-song",
+   "name": "Canto incoraggiante",
+   "type": "Dopo un riposo",
+   "attack": "",
+   "damage": "",
+   "range": "",
+   "notes": "Al termine di un riposo breve o lungo, suonando uno strumento musicale in cui hai competenza, conferisci Ispirazione eroica agli alleati che ascoltano il brano: tanti quanto il tuo bonus di competenza (2).",
+   "extra": false
+  },
+  {
    "sourceId": "11522175",
    "name": "Avviare un incantesimo di circolo",
    "type": "Azione",

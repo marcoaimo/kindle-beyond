@@ -32,6 +32,7 @@ const BASE = process.env.BASE || 'http://127.0.0.1:8765/';
   ok(await filled('Magia ammaliante') === 1 && await filled('Ispirazione bardica') === 3, 'Recupera: Magia ammaliante torna, Ispirazione bardica scende a 3');
   await p.click('.v2 .line:has(.ref-link:text-is("Manto di ispirazione")) button.cast');
   ok(await filled('Ispirazione bardica') === 2, 'Manto di ispirazione spende Ispirazione bardica');
+  ok((await p.textContent('.v2 .line:has(.ref-link:text-is("Canto incoraggiante"))')).includes('riposo'), 'Canto incoraggiante tra le risorse, dopo un riposo');
   // lancio gratuito con concentrazione dalla vista Magie
   await tab(3);
   await p.click('.v2 .line:has(.ref-link:text-is("Benedizione")) [data-act=freecast]');
@@ -65,6 +66,7 @@ const BASE = process.env.BASE || 'http://127.0.0.1:8765/';
   ok((await p.textContent('.v2 .skills')).includes('Inganno'), 'abilità su due colonne');
   // riposo lungo ripristina tutto
   await tab(1); await p.click('[data-act=longrest]'); await p.click('#dlgButtons button:text-is("Riposo lungo")');
+  ok((await p.textContent('#status')).includes('Canto incoraggiante'), 'promemoria del canto dopo il riposo');
   ok(await filled('Ispirazione bardica') === 4 && await filled('2º livello') === 3 && (await p.textContent('#quickHP')).replace(/\s/g, '').startsWith('31/31'), 'riposo lungo: PF, slot e risorse ripristinati');
   // Ritratto, Regole, Impostazioni
   await tab(0);
