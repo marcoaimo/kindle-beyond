@@ -1,4 +1,4 @@
-// Test delle viste v2 (Gioco, Scheda, Magie, Zaino, Diario): node tests/viste-v2.js con python3 -m http.server 8765 nella cartella del repo
+// Test del diario v3 (Ritratto, Gioco, Scheda, Grimorio, Zaino, Diario, Regole, Impostazioni): node tests/viste-v2.js con python3 -m http.server 8765 nella cartella del repo
 const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
 const BASE = process.env.BASE || 'http://127.0.0.1:8765/';
 (async () => {
@@ -13,7 +13,9 @@ const BASE = process.env.BASE || 'http://127.0.0.1:8765/';
   const dlg = async () => (await p.isVisible('#dlgOverlay')) ? await p.$$eval('#dlgButtons button', e => e.map(x => x.textContent)) : null;
 
   await p.goto(BASE + 'index.html'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(300);
-  ok((await p.$$eval('#nav button', e => e.map(x => x.textContent))).join(',') === 'Gioco,Scheda,Magie,Zaino,Diario', 'cinque schede');
+  ok((await p.$$eval('#nav button', e => e.map(x => x.getAttribute('aria-label')))).join(',') === 'Ritratto,Gioco,Scheda,Grimorio,Zaino,Diario,Regole,Impostazioni', 'otto pagine con linguette');
+  ok(await p.getAttribute('#nav button.on', 'data-num') === '1', 'si apre sulla pagina Gioco');
+  ok(await p.evaluate(() => { const r = document.getElementById('nav').getBoundingClientRect(), s = document.getElementById('sheet').getBoundingClientRect(); return Math.abs(r.left - s.right) < 2 && r.right <= innerWidth + 1; }), 'linguette sul bordo destro della pagina');
   ok(await p.evaluate(() => getComputedStyle(document.getElementById('appHeader')).position) === 'static', 'testata non fissa (niente ridisegni su e-ink)');
   ok(await p.evaluate(() => document.getElementById('appHeader').offsetHeight) < 180, 'testata compatta (' + await p.evaluate(() => document.getElementById('appHeader').offsetHeight) + ' px)');
 
@@ -31,7 +33,7 @@ const BASE = process.env.BASE || 'http://127.0.0.1:8765/';
   await p.click('.v2 .line:has(.ref-link:text-is("Manto di ispirazione")) button.cast');
   ok(await filled('Ispirazione bardica') === 2, 'Manto di ispirazione spende Ispirazione bardica');
   // lancio gratuito con concentrazione dalla vista Magie
-  await tab(2);
+  await tab(3);
   await p.click('.v2 .line:has(.ref-link:text-is("Benedizione")) [data-act=freecast]');
   ok(/Benedizione/.test(await p.textContent('#content')) && await p.isVisible('.v2 .line:has(.ref-link:text-is("Benedizione")) .tag:text-is("attivo")'), 'Benedizione gratis: concentrazione attiva');
   // Lancia con scelta dello slot in pagina e sostituzione della concentrazione
@@ -40,36 +42,50 @@ const BASE = process.env.BASE || 'http://127.0.0.1:8765/';
   await p.click('#dlgButtons button:has-text("Livello 2")'); d = await dlg();
   ok(d && d[0] === 'Sostituisci', 'chiede di sostituire la concentrazione'); await p.click('#dlgButtons button:text-is("Sostituisci")');
   ok(/◆◆◇/.test(await p.textContent('.v2 h2:has-text("2º livello")')), 'slot di 2º livello speso (◆◆◇)');
-  await tab(0);
-  ok((await p.textContent('.v2 .state')).includes('Luminescenza'), 'Gioco mostra la concentrazione su Luminescenza');
+  await tab(1);
+  ok((await p.textContent('.v2 .strip')).includes('Luminescenza'), 'Gioco mostra la concentrazione su Luminescenza');
   await p.click('[data-act=endconc]');
-  ok(!(await p.textContent('.v2 .state')).includes('Luminescenza'), 'Termina concentrazione');
+  ok(!(await p.textContent('.v2 .strip')).includes('Luminescenza'), 'Termina concentrazione');
   // danni con PF temporanei, dadi vita
   await p.fill('.v2 input[data-path=tempHp]', '5'); await p.dispatchEvent('.v2 input[data-path=tempHp]', 'change');
   await p.fill('#hpAmount', '8'); await p.click('[data-act=damage]');
-  ok((await p.textContent('#quickHP')).startsWith('28/31'), 'danni assorbiti prima dai PF temporanei (' + await p.textContent('#quickHP') + ')');
+  ok((await p.textContent('#quickHP')).replace(/\s/g, '').startsWith('28/31'), 'danni assorbiti prima dai PF temporanei (' + await p.textContent('#quickHP') + ')');
   await p.click('.v2 .line:has(.label:text-is("Dadi vita")) .pip >> nth=0');
   ok(await filled('Dadi vita') === 3, 'dado vita speso');
   // regole dalla vista Gioco
   await p.click('.v2 .links .ref-link:text-is("Schivata")'); ok(await p.textContent('#refTitle') === 'Schivata', 'Azioni comuni aprono il glossario'); await p.click('#refClose');
-  // Zaino: quantità
-  await tab(3);
+  // Zaino: quantità e sintonia
+  await tab(4);
+  ok(await p.inputValue('input[data-path="attune.0"]') === 'Occhiali del Vero' && await p.$$eval('.att .dot.on', e => e.length) === 1, 'sintonia: Occhiali del Vero, 1 su 3');
   await p.click('.v2 .line:has(.ref-link:text-is("Proiettili da fionda")) button[data-delta="-1"]');
   ok(/× 19/.test(await p.textContent('.v2 .line:has(.ref-link:text-is("Proiettili da fionda"))')), 'munizioni: 20 → 19');
   // Scheda
-  await tab(1);
+  await tab(2);
+  ok(await p.$$eval('.medal', e => e.length) === 6, 'sei medaglioni delle caratteristiche');
   ok((await p.textContent('.v2 .skills')).includes('Inganno'), 'abilità su due colonne');
   // riposo lungo ripristina tutto
-  await tab(0); await p.click('[data-act=longrest]'); await p.click('#dlgButtons button:text-is("Riposo lungo")');
-  ok(await filled('Ispirazione bardica') === 4 && await filled('2º livello') === 3 && (await p.textContent('#quickHP')).startsWith('31/31'), 'riposo lungo: PF, slot e risorse ripristinati');
+  await tab(1); await p.click('[data-act=longrest]'); await p.click('#dlgButtons button:text-is("Riposo lungo")');
+  ok(await filled('Ispirazione bardica') === 4 && await filled('2º livello') === 3 && (await p.textContent('#quickHP')).replace(/\s/g, '').startsWith('31/31'), 'riposo lungo: PF, slot e risorse ripristinati');
+  // Ritratto, Regole, Impostazioni
+  await tab(0);
+  ok(await p.isVisible('.arch img') && (await p.textContent('.reg')).includes('Nanico') && (await p.textContent('.reg')).includes('Caotico buono'), 'Ritratto: immagine, lingue e allineamento');
+  await tab(6);
+  await p.click('.letters button:text-is("V")');
+  ok((await p.textContent('#ruleResults')).includes('Vantaggio'), 'Regole: indice alfabetico');
+  await p.fill('#ruleQuery', 'prono');
+  ok((await p.textContent('#ruleResults')).includes('Prono'), 'Regole: ricerca');
+  await p.click('#ruleResults .ref-link:text-is("Prono")'); ok(await p.textContent('#refTitle') === 'Prono', 'Regole: la voce si apre'); await p.click('#refClose');
+  await tab(7); await p.click('[data-act=pref][data-val=avorio]');
+  ok(await p.evaluate(() => document.body.className.indexOf('carta-avorio') >= 0), 'Impostazioni: carta avorio');
+  await p.click('[data-act=pref][data-val=bianca]');
   // scheda PDF: anteprima di stampa
-  await tab(4); await p.click('[data-act=printopen]');
-  ok(await p.$$eval('.pv-page', e => e.length) === 3 && await p.evaluate(() => getComputedStyle(document.getElementById('content')).display) === 'none', 'anteprima di stampa: 3 pagine, app nascosta');
+  await p.click('[data-act=printopen]');
+  ok(await p.$$eval('.pv-page', e => e.length) === 3 && await p.evaluate(() => getComputedStyle(document.getElementById('sheet')).display) === 'none', 'anteprima di stampa: 3 pagine, app nascosta');
   ok((await p.textContent('#printPages')).includes('Frantumare') && (await p.textContent('#printPages')).includes('Armatura di cuoio'), 'anteprima con incantesimi ed equipaggiamento');
   await p.click('[data-act=printclose]');
-  ok(await p.evaluate(() => getComputedStyle(document.getElementById('content')).display) !== 'none', 'Chiudi torna alla scheda');
+  ok(await p.evaluate(() => getComputedStyle(document.getElementById('sheet')).display) !== 'none', 'Chiudi torna alla scheda');
   // modalità Modifica su ogni scheda
-  await p.click('#editBtn');
+  await tab(0); await p.click('#editBtn');
   for (let i = 0; i < 5; i++) { await tab(i); ok(await p.$$eval('main input, main select, main textarea', e => e.length) > 0, 'Modifica disponibile nella scheda ' + i); }
   await p.click('#editBtn');
   ok(native.length === 0, 'nessuna finestra nativa ' + JSON.stringify(native));

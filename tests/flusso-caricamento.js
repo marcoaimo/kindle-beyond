@@ -9,7 +9,7 @@ const BASE = process.env.BASE || 'http://127.0.0.1:8765/';
   p.on('dialog', d => { native.push(d.type() + ': ' + d.message()); d.dismiss(); });
   // come sul Kindle: nessun file personaggio e nessun D&D Beyond raggiungibile
   await p.route(/data\/personaggi|dndbeyond/, r => { requests.push(r.request().url()); r.abort(); });
-  const q = async () => ({ hp: await p.textContent('#quickHP'), init: await p.textContent('#quickInit'), meta: await p.textContent('#charMeta') });
+  const q = async () => ({ hp: (await p.textContent('#quickHP')).replace(/\s/g, ''), init: await p.textContent('#quickInit'), meta: await p.textContent('#runName') });
   const ok = (cond, msg) => { console.log((cond ? 'OK   ' : 'FAIL ') + msg); if (!cond) process.exitCode = 1; };
 
   await p.goto(BASE + 'index.html'); await p.waitForTimeout(300);
@@ -35,8 +35,9 @@ const BASE = process.env.BASE || 'http://127.0.0.1:8765/';
   ok(!(await p.isVisible('.info.update')), 'dopo l\'aggiornamento l\'avviso sparisce');
   ok((await p.$$eval('.v2 .line', e => { const l = e.find(x => x.querySelector('.ref-link') && x.querySelector('.ref-link').textContent === 'Ispirazione bardica'); return l ? l.querySelectorAll('.pip:not(.used)').length : -1; })) === 3, 'aggiornamento mantiene Ispirazione bardica spesa');
 
-  await p.click('#nav [data-num="4"]');
-  ok(await p.isVisible('text=Già aggiornata all’ultima versione del sito.'), 'Background: stato della versione del sito');
+  await p.click('#nav [data-num="7"]');
+  ok(await p.isVisible('text=Già aggiornata all’ultima versione del sito.'), 'Impostazioni: stato della versione del sito');
+  await p.click('#nav [data-num="1"]');
   ok(!(await p.isVisible('#beyondUrl')), 'importazione da D&D Beyond chiusa nella sezione "Da computer"');
 
   // riavvio con dati salvati: nessun caricamento automatico sopra la partita in corso
