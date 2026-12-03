@@ -79,6 +79,16 @@ const BASE = process.env.BASE || 'http://127.0.0.1:8765/';
   await p.fill('#ruleQuery', 'prono');
   ok((await p.textContent('#ruleResults')).includes('Prono'), 'Regole: ricerca');
   await p.click('#ruleResults .ref-link:text-is("Prono")'); ok(await p.textContent('#refTitle') === 'Prono', 'Regole: la voce si apre'); await p.click('#refClose');
+  // Diario: sessioni e missioni
+  await tab(5);
+  await p.click('[data-act=sessionnew]'); await p.fill('.sesstitle', 'La cripta'); await p.fill('.session textarea', 'Abbiamo trovato la chiave.'); await p.dispatchEvent('.session textarea', 'change');
+  await p.click('[data-act=missionnew]'); await p.fill('.mtext', 'Riportare la chiave'); await p.dispatchEvent('.mtext', 'change');
+  await p.click('[data-act=sessionnew]');
+  ok(await p.textContent('.session .sesshead') .then(x => x.includes('Sessione 2')) && (await p.textContent('.sessrow')).includes('La cripta'), 'Diario: nuova sessione in alto, la precedente in elenco');
+  await p.click('.sessrow'); ok(await p.inputValue('.sesstitle') === 'La cripta' && await p.inputValue('.session textarea') === 'Abbiamo trovato la chiave.', 'Diario: si riapre una sessione precedente');
+  await p.click('.mission input[type=checkbox]'); ok(await p.isVisible('.mission.done') && await p.isVisible('[data-act=missionclean]'), 'Diario: missione completata');
+  await p.reload(); await p.waitForTimeout(300); await tab(5);
+  ok(await p.$$eval('.sessrow', e => e.length) === 1 && await p.inputValue('.mtext') === 'Riportare la chiave', 'Diario: sessioni e missioni salvate sul dispositivo');
   await tab(7); await p.click('[data-act=pref][data-val=avorio]');
   ok(await p.evaluate(() => document.body.className.indexOf('carta-avorio') >= 0), 'Impostazioni: carta avorio');
   await p.click('[data-act=pref][data-val=bianca]');

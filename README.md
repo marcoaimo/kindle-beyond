@@ -8,12 +8,12 @@ Apri https://marcoaimo.github.io/kindle-beyond/ nel browser del Kindle e aggiung
 
 La scheda è un diario: ogni pagina ha una funzione e si sfoglia con le linguette sul bordo destro.
 
-- **Ritratto** — ritratto, identità (classe, specie, taglia, background, velocità, lingue, allineamento), aspetto, personalità e storia.
+- **Ritratto** — ritratto, identità (classe, specie, taglia, background, velocità, lingue, allineamento), aspetto, personalità, ideali, legami e storia.
 - **Gioco** — punti ferita, classe armatura e iniziativa in alto; condizioni, concentrazione e velocità; danni e cure, dadi vita, attacchi, risorse con riposo breve e lungo, slot, azioni bonus e reazioni, azioni comuni.
 - **Scheda** — caratteristiche a medaglione con tiri salvezza, valori passivi, abilità, competenze e lingue, privilegi e talenti.
 - **Grimorio** — incantesimi per livello con scuola, tempo, gittata, durata e componenti; Lancia, Gratis e Rituale sulla riga.
-- **Zaino** — monete, sintonia (tre righe), oggetti addosso e nello zaino con descrizione SRD, quantità.
-- **Diario** — appunti della campagna su righe da quaderno, alleati e luoghi.
+- **Zaino** — monete, sintonia (tre righe), oggetti addosso e nello zaino con descrizione SRD, quantità, pulsante Aggiungi oggetto.
+- **Diario** — una pagina per sessione (titolo, data, resoconto su righe da quaderno), sessioni precedenti, missioni da spuntare, alleati e luoghi.
 - **Regole** — glossario SRD 5.2.1 con ricerca e indice alfabetico.
 - **Impostazioni** (ingranaggio) — personaggi del sito e aggiornamento, ritratto, Scheda PDF, aspetto (carta bianca o avorio, emblema, testo grande), importazione, dati e backup.
 
